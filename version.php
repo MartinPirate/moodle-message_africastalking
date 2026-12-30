@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'message_africastalking';
 $plugin->version   = 2026123000;
 $plugin->requires  = 2024100700; // Moodle 4.5: DI hooks + \core\clock.
-$plugin->supported = [405, 501];
+$plugin->supported = [405, 500];
 $plugin->maturity  = MATURITY_BETA;
 $plugin->release   = '0.1.0';

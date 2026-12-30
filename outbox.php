@@ -22,9 +22,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// Resolve config.php also when the plugin is a symlinked dev checkout (__DIR__ is then the real path).
-require(is_file(__DIR__ . '/../../../config.php') ? __DIR__ . '/../../../config.php'
-    : dirname($_SERVER['SCRIPT_FILENAME'], 4) . '/config.php');
+require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 use message_africastalking\local\outbox\status;

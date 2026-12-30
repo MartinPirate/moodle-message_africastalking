@@ -35,23 +35,7 @@
 
 define('CLI_SCRIPT', true);
 
-// Work when the plugin is symlinked into Moodle: resolve config.php from the script path as invoked.
-$script = $_SERVER['SCRIPT_FILENAME'] ?? __FILE__;
-if ($script !== '' && $script[0] !== '/') {
-    $script = getcwd() . '/' . $script;
-}
-$configfile = null;
-foreach ([dirname($script, 5) . '/config.php', dirname(__DIR__, 4) . '/config.php'] as $candidate) {
-    if (is_readable($candidate)) {
-        $configfile = $candidate;
-        break;
-    }
-}
-if ($configfile === null) {
-    fwrite(STDERR, "Cannot find Moodle config.php; run this from the Moodle root.\n");
-    exit(1);
-}
-require($configfile);
+require(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 require_once($CFG->dirroot . '/mod/assign/locallib.php');
@@ -123,8 +107,14 @@ foreach ($students as $username => [$phone, $mobile, $sms, $whatsapp, $tz, $quie
         set_user_preference(recipient_preferences::PREF_QUIETSTART, 'off', $user->id);
         set_user_preference(recipient_preferences::PREF_QUIETEND, 'off', $user->id);
     }
-    cli_writeln(sprintf('  %-9s %-15s SMS:%s WhatsApp:%s %s', $username, $e164 ?: '(profile ' . $mobile . ')',
-        $sms ? 'on ' : 'off', $whatsapp ? 'on ' : 'off', $tz));
+    cli_writeln(sprintf(
+        '  %-9s %-15s SMS:%s WhatsApp:%s %s',
+        $username,
+        $e164 ?: '(profile ' . $mobile . ')',
+        $sms ? 'on ' : 'off',
+        $whatsapp ? 'on ' : 'off',
+        $tz
+    ));
 }
 \core\cron::reset_user_cache();
 

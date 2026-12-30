@@ -130,8 +130,10 @@ class outbox_table extends \core_table\sql_table {
         $icon = $row->channel === 'whatsapp' ? 'fa-whatsapp fa-brands' : 'fa-comment-sms fa-solid';
         $label = get_string('channel:' . $row->channel, 'message_africastalking');
         $provider = get_string('provider:' . $row->provider, 'message_africastalking');
-        $sim = $row->simulated ? \html_writer::div(get_string('simulated', 'message_africastalking'),
-            'badge rounded-pill bg-light text-dark border mt-1') : '';
+        $sim = $row->simulated ? \html_writer::div(
+            get_string('simulated', 'message_africastalking'),
+            'badge rounded-pill bg-light text-dark border mt-1'
+        ) : '';
         return \html_writer::div(\html_writer::tag('i', '', ['class' => 'icon fa ' . $icon . ' channel-' . $row->channel,
                 'aria-hidden' => 'true']) . s($label), 'text-nowrap fw-semibold')
             . \html_writer::div(s($provider), 'small text-muted') . $sim;

@@ -1,5 +1,12 @@
 # SMS & WhatsApp notifications for Moodle (`message_africastalking`)
 
+**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Beta (0.1.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-message_africastalking/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-message_africastalking/actions/workflows/moodle-ci.yml)
+
+**Status (beta):** simulator mode (the default) needs no account and runs the real request builders and
+parsers. Live sending needs your own Africa's Talking and/or Meta WhatsApp Cloud API account
+(paid per message); the live providers are built from the providers' API documentation and are not yet
+proven against production accounts.
+
 A Moodle message output that sends any Moodle notification to a student's phone by **SMS** (Africa's
 Talking) and/or **WhatsApp** (Meta WhatsApp Cloud API or Africa's Talking WhatsApp). Assignment
 due, grade released, forum post, course announcement, a message from the tutor: if Moodle can
@@ -47,15 +54,24 @@ SMS length limits and cost estimates before anything is sent.
 
 ## Install
 
-Requires Moodle 4.5 or later (it uses the DI container hook and `\core\clock`). Tested on 5.0.12 with PHP 8.4 and MySQL.
+**From the Moodle plugins directory** (after approval): download the ZIP from
+<https://moodle.org/plugins/message_africastalking>, or install it from *Site administration > Plugins > Install plugins*.
+
+**From a ZIP**: download the latest release ZIP from
+<https://github.com/MartinPirate/moodle-message_africastalking/releases> and upload it under
+*Site administration > Plugins > Install plugins*. The ZIP holds a single `africastalking/` folder.
+
+**From Git**:
 
 ```bash
 cd /path/to/moodle
-git clone <this repo> message/output/africastalking     # or symlink it there
+git clone https://github.com/MartinPirate/moodle-message_africastalking.git message/output/africastalking
 php admin/cli/upgrade.php --non-interactive
 ```
 
-Then:
+Either way, finish the install at *Site administration > Notifications* (or with the CLI upgrade above).
+
+## Configuration
 
 1. *Site administration > Messaging > Notification settings*: check that **SMS & WhatsApp** is enabled.
 2. *Site administration > Messaging > SMS & WhatsApp*: keep **Simulator** mode while you try it.
@@ -161,6 +177,19 @@ with `mock_clock_with_frozen()`.
 - Per-country price import from the provider's rate card (prices are typed in by hand).
 - Behat tests for the preferences modal and the Outbox page.
 
-## License
+## Privacy
+
+The plugin stores each outgoing message in its Outbox (`message_africastalking_out`: recipient user
+id, phone number, channel, text, status, estimated cost, timestamps) and five user preferences (mobile
+number, SMS opt-in, WhatsApp opt-in, quiet hours start and end). In live mode the phone number and
+message text are sent to Africa's Talking and/or Meta, both declared as external locations; in simulator
+mode nothing leaves the server. Outbox rows are purged after the retention period (default 180 days).
+The Privacy API provider exports and deletes all of it per user, per user list and per context.
+
+## Issues and support
+
+Report bugs and feature requests at <https://github.com/MartinPirate/moodle-message_africastalking/issues>.
+
+## Licence
 
 GNU GPL v3 or later. See [LICENSE](LICENSE).

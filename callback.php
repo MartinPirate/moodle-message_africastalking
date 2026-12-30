@@ -29,9 +29,7 @@
 define('NO_MOODLE_COOKIES', true);
 define('NO_DEBUG_DISPLAY', true);
 
-// Resolve config.php also when the plugin is a symlinked dev checkout (__DIR__ is then the real path).
-require(is_file(__DIR__ . '/../../../config.php') ? __DIR__ . '/../../../config.php'
-    : dirname($_SERVER['SCRIPT_FILENAME'], 4) . '/config.php');
+require(__DIR__ . '/../../../config.php');
 
 $provider = optional_param('provider', '', PARAM_ALPHANUMEXT);
 $token = optional_param('token', '', PARAM_ALPHANUM);
