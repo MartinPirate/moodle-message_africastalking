@@ -25,6 +25,7 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(daily_cap::class)]
 /**
  * Daily cap tests.
  *
@@ -34,7 +35,6 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \message_africastalking\local\policy\daily_cap
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(daily_cap::class)]
 final class daily_cap_test extends \advanced_testcase {
     use test_helper;
 

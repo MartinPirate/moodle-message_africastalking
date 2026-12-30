@@ -24,6 +24,9 @@ use message_africastalking\local\provider\meta_whatsapp;
 use message_africastalking\local\provider\outbound_message;
 use message_africastalking\local\provider\send_result;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(africastalking_sms::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(meta_whatsapp::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(africastalking_whatsapp::class)]
 /**
  * Provider wire-format tests (request building and response parsing; no network).
  *
@@ -35,9 +38,6 @@ use message_africastalking\local\provider\send_result;
  * @covers \message_africastalking\local\provider\meta_whatsapp
  * @covers \message_africastalking\local\provider\africastalking_whatsapp
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(africastalking_sms::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(meta_whatsapp::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(africastalking_whatsapp::class)]
 final class providers_test extends \advanced_testcase {
     /**
      * Africa's Talking SMS request (sandbox vs production) and responses.

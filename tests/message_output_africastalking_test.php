@@ -28,6 +28,9 @@ global $CFG;
 require_once($CFG->dirroot . '/message/output/africastalking/message_output_africastalking.php');
 require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_output_africastalking::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\dispatcher::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\delivery::class)]
 /**
  * Processor tests: send_message through a fake transport, and through Moodle's real messaging stack.
  *
@@ -39,9 +42,6 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @covers \message_africastalking\local\dispatcher
  * @covers \message_africastalking\local\delivery
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\message_output_africastalking::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\dispatcher::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\delivery::class)]
 final class message_output_africastalking_test extends \advanced_testcase {
     use test_helper;
 

@@ -18,6 +18,7 @@ namespace message_africastalking\local;
 
 use message_africastalking\local\policy\quiet_hours;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(quiet_hours::class)]
 /**
  * Quiet hours tests.
  *
@@ -27,7 +28,6 @@ use message_africastalking\local\policy\quiet_hours;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \message_africastalking\local\policy\quiet_hours
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(quiet_hours::class)]
 final class quiet_hours_test extends \basic_testcase {
     /**
      * Timestamp for a local time in Nairobi (UTC+3, no DST).

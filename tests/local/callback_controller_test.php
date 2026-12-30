@@ -26,6 +26,8 @@ global $CFG;
 require_once($CFG->dirroot . '/message/output/africastalking/message_output_africastalking.php');
 require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(callback_controller::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\dlr\handler::class)]
 /**
  * Delivery-report callback tests.
  *
@@ -36,8 +38,6 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @covers \message_africastalking\local\dlr\callback_controller
  * @covers \message_africastalking\local\dlr\handler
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(callback_controller::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\dlr\handler::class)]
 final class callback_controller_test extends \advanced_testcase {
     use test_helper;
 

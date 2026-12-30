@@ -18,6 +18,7 @@ namespace message_africastalking\local;
 
 use message_africastalking\local\text\segmenter;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(segmenter::class)]
 /**
  * GSM-7 / UCS-2 detection and segment counting tests.
  *
@@ -27,7 +28,6 @@ use message_africastalking\local\text\segmenter;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \message_africastalking\local\text\segmenter
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(segmenter::class)]
 final class segmenter_test extends \basic_testcase {
     /**
      * Encoding detection.

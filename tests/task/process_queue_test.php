@@ -32,6 +32,8 @@ global $CFG;
 require_once($CFG->dirroot . '/message/output/africastalking/message_output_africastalking.php');
 require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(process_queue::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\delivery::class)]
 /**
  * Retry queue task tests.
  *
@@ -42,8 +44,6 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @covers \message_africastalking\task\process_queue
  * @covers \message_africastalking\local\delivery
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(process_queue::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\delivery::class)]
 final class process_queue_test extends \advanced_testcase {
     use test_helper;
 

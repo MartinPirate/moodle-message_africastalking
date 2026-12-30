@@ -31,6 +31,7 @@ global $CFG;
 require_once($CFG->dirroot . '/message/output/africastalking/message_output_africastalking.php');
 require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 /**
  * Privacy provider tests.
  *
@@ -40,7 +41,6 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \message_africastalking\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 final class provider_test extends \core_privacy\tests\provider_testcase {
     use test_helper;
 

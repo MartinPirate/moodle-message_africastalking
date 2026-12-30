@@ -18,6 +18,7 @@ namespace message_africastalking\local;
 
 use message_africastalking\local\phone\normaliser;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(normaliser::class)]
 /**
  * E.164 normalisation tests.
  *
@@ -27,7 +28,6 @@ use message_africastalking\local\phone\normaliser;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \message_africastalking\local\phone\normaliser
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(normaliser::class)]
 final class normaliser_test extends \basic_testcase {
     /**
      * Inputs and expected E.164 output.
