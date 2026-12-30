@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/MartinPirate/moodle-message_africastalking/actions/workflows/moodle-ci.yml/badge.svg)
 
-**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Beta (0.1.0)
+**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Beta (0.1.1)
 
 **Status (beta):** simulator mode (the default) needs no account and runs the real request builders and
 parsers. Live sending needs your own Africa's Talking and/or Meta WhatsApp Cloud API account
@@ -483,7 +483,7 @@ savepoints, Mustache lint, Grunt (allowed to fail; the plugin has no AMD modules
 
 ## Status and roadmap
 
-Beta (0.1.0). Simulator mode is complete and covered by the test suite. The live providers follow the
+Beta (0.1.1). Simulator mode is complete and covered by the test suite. The live providers follow the
 providers' API documentation but have not yet been proven against production accounts; please
 [open an issue](https://github.com/MartinPirate/moodle-message_africastalking/issues) if you run one live.
 
