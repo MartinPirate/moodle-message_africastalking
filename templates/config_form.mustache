@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template message_africastalking/config_form
+
+    Phone number, channel opt-ins and quiet hours (notification preferences modal).
+
+    Example context (json):
+    {
+        "phone": "+254712345678", "profilephone": "", "countries": "Kenya (+254)",
+        "smsallowed": true, "whatsappallowed": true, "sms": true, "whatsapp": false,
+        "quieton": true, "startoptions": [{"value": "21:00", "label": "21:00", "selected": true}],
+        "endoptions": [{"value": "06:30", "label": "06:30", "selected": true}],
+        "cap": 5, "hascap": true, "maxsegments": 2
+    }
+}}
+<div class="message-africastalking-form">
+    <input type="hidden" name="africastalking_form" value="1">
+    <div class="mb-3">
+        <label for="africastalking_phone" class="form-label fw-semibold">{{#str}}form:phone, message_africastalking{{/str}}</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="icon fa fa-mobile-screen-button fa-fw m-0" aria-hidden="true"></i></span>
+            <input type="tel" class="form-control" id="africastalking_phone" name="africastalking_phone"
+                   value="{{phone}}" placeholder="+254 712 345 678" autocomplete="tel" maxlength="32"
+                   aria-describedby="africastalking_phone_help">
+        </div>
+        <div id="africastalking_phone_help" class="form-text">
+            {{#profilephone}}{{#str}}form:profilephone, message_africastalking, {{profilephone}}{{/str}}<br>{{/profilephone}}
+            {{#str}}form:phone_help, message_africastalking, {{countries}}{{/str}}
+        </div>
+    </div>
+
+    <fieldset class="mb-3">
+        <legend class="form-label fw-semibold fs-6">{{#str}}form:channels, message_africastalking{{/str}}</legend>
+        {{#smsallowed}}
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="africastalking_sms" name="africastalking_sms" value="1" {{#sms}}checked{{/sms}}>
+            <label class="form-check-label" for="africastalking_sms">
+                <i class="icon fa fa-comment-sms fa-solid channel-sms" aria-hidden="true"></i>{{#str}}form:sms, message_africastalking{{/str}}
+                <span class="form-text d-block">{{#str}}form:sms_help, message_africastalking, {{maxsegments}}{{/str}}</span>
+            </label>
+        </div>
+        {{/smsallowed}}
+        {{#whatsappallowed}}
+        <div class="form-check form-switch mt-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="africastalking_whatsapp" name="africastalking_whatsapp" value="1" {{#whatsapp}}checked{{/whatsapp}}>
+            <label class="form-check-label" for="africastalking_whatsapp">
+                <i class="icon fa fa-whatsapp fa-brands channel-whatsapp" aria-hidden="true"></i>{{#str}}form:whatsapp, message_africastalking{{/str}}
+                <span class="form-text d-block">{{#str}}form:whatsapp_help, message_africastalking{{/str}}</span>
+            </label>
+        </div>
+        {{/whatsappallowed}}
+    </fieldset>
+
+    <fieldset class="mb-2">
+        <legend class="form-label fw-semibold fs-6">{{#str}}form:quiethours, message_africastalking{{/str}}</legend>
+        <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="africastalking_quieton" name="africastalking_quieton" value="1" {{#quieton}}checked{{/quieton}}>
+            <label class="form-check-label" for="africastalking_quieton">{{#str}}form:quieton, message_africastalking{{/str}}</label>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <label class="visually-hidden" for="africastalking_quietstart">{{#str}}form:from, message_africastalking{{/str}}</label>
+            <select class="form-select w-auto" id="africastalking_quietstart" name="africastalking_quietstart">
+                {{#startoptions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/startoptions}}
+            </select>
+            <span>{{#str}}form:to, message_africastalking{{/str}}</span>
+            <label class="visually-hidden" for="africastalking_quietend">{{#str}}form:until, message_africastalking{{/str}}</label>
+            <select class="form-select w-auto" id="africastalking_quietend" name="africastalking_quietend">
+                {{#endoptions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/endoptions}}
+            </select>
+        </div>
+        <div class="form-text">{{#str}}form:quiethours_help, message_africastalking{{/str}}</div>
+    </fieldset>
+    {{#hascap}}
+    <div class="alert alert-light border small mb-0 mt-3">
+        <i class="icon fa fa-circle-info" aria-hidden="true"></i>{{#str}}form:cap, message_africastalking, {{cap}}{{/str}}
+    </div>
+    {{/hascap}}
+</div>

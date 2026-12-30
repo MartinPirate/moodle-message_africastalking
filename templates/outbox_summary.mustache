@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template message_africastalking/outbox_summary
+
+    Outbox header: mode banner, 30-day counters, filters and actions.
+
+    Example context (json):
+    {
+        "simulator": true, "total": 12, "delivered": 8, "deliveredpct": 73, "failed": 2, "pending": 1,
+        "capped": 1, "segments": 15, "cost": "0.11", "currency": "USD",
+        "filters": [{"label": "All", "url": "#", "active": true}],
+        "channels": [{"label": "All channels", "url": "#", "active": true}],
+        "canmanage": true, "processurl": "#", "simulateurl": "#", "togglefullurl": "#", "showfull": false,
+        "settingsurl": "#"
+    }
+}}
+<div class="message-africastalking-summary mb-4">
+    {{#simulator}}
+    <div class="alert alert-warning d-flex align-items-center gap-2 py-2" role="status">
+        <i class="icon fa fa-flask fa-fw m-0" aria-hidden="true"></i>
+        <div>{{#str}}simulatorbanner, message_africastalking{{/str}} <a href="{{settingsurl}}">{{#str}}settings{{/str}}</a></div>
+    </div>
+    {{/simulator}}
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-lg">
+            <div class="card stat h-100"><div class="card-body">
+                <div class="stat-label">{{#str}}stat:messages, message_africastalking{{/str}}</div>
+                <div class="stat-value">{{total}}</div>
+                <div class="stat-sub">{{#str}}stat:last30, message_africastalking{{/str}}</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg">
+            <div class="card stat stat-success h-100"><div class="card-body">
+                <div class="stat-label">{{#str}}status:delivered, message_africastalking{{/str}}</div>
+                <div class="stat-value">{{delivered}} <small>{{deliveredpct}}%</small></div>
+                <div class="progress mt-2" role="progressbar" aria-label="{{#str}}status:delivered, message_africastalking{{/str}}" aria-valuenow="{{deliveredpct}}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-success" style="width: {{deliveredpct}}%"></div>
+                </div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg">
+            <div class="card stat stat-danger h-100"><div class="card-body">
+                <div class="stat-label">{{#str}}status:failed, message_africastalking{{/str}}</div>
+                <div class="stat-value">{{failed}}</div>
+                <div class="stat-sub">{{#str}}stat:pendingcapped, message_africastalking, {"pending": {{pending}}, "capped": {{capped}} }{{/str}}</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg">
+            <div class="card stat h-100"><div class="card-body">
+                <div class="stat-label">{{#str}}stat:segments, message_africastalking{{/str}}</div>
+                <div class="stat-value">{{segments}}</div>
+                <div class="stat-sub">{{#str}}stat:segments_help, message_africastalking{{/str}}</div>
+            </div></div>
+        </div>
+        <div class="col-12 col-lg">
+            <div class="card stat h-100"><div class="card-body">
+                <div class="stat-label">{{#str}}stat:cost, message_africastalking{{/str}}</div>
+                <div class="stat-value">{{currency}} {{cost}}</div>
+                <div class="stat-sub">{{#str}}stat:cost_help, message_africastalking{{/str}}</div>
+            </div></div>
+        </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="{{#str}}status{{/str}}">
+            {{#filters}}<a class="btn {{#active}}btn-primary{{/active}}{{^active}}btn-outline-secondary{{/active}}" href="{{url}}">{{label}}</a>{{/filters}}
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="{{#str}}col:channel, message_africastalking{{/str}}">
+            {{#channels}}<a class="btn {{#active}}btn-primary{{/active}}{{^active}}btn-outline-secondary{{/active}}" href="{{url}}">{{label}}</a>{{/channels}}
+        </div>
+        <div class="ms-auto d-flex gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="{{togglefullurl}}">{{#showfull}}{{#str}}masknumbers, message_africastalking{{/str}}{{/showfull}}{{^showfull}}{{#str}}shownumbers, message_africastalking{{/str}}{{/showfull}}</a>
+            {{#canmanage}}
+            <a class="btn btn-sm btn-secondary" href="{{processurl}}"><i class="icon fa fa-paper-plane" aria-hidden="true"></i>{{#str}}processqueue, message_africastalking{{/str}}</a>
+            {{#simulator}}<a class="btn btn-sm btn-primary" href="{{simulateurl}}"><i class="icon fa fa-check-double" aria-hidden="true"></i>{{#str}}simulatereports, message_africastalking{{/str}}</a>{{/simulator}}
+            {{/canmanage}}
+        </div>
+    </div>
+</div>

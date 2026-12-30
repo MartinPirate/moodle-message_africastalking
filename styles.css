@@ -1,0 +1,74 @@
+/* Outbox dashboard. */
+.message-africastalking-summary .stat {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+.message-africastalking-summary .stat .card-body {
+    padding: 1rem 1.25rem;
+}
+.message-africastalking-summary .stat-label {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color, #6a737b);
+}
+.message-africastalking-summary .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: .25rem;
+}
+.message-africastalking-summary .stat-value small {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--bs-success, #357a32);
+}
+.message-africastalking-summary .stat-sub {
+    font-size: .8rem;
+    color: var(--bs-secondary-color, #6a737b);
+}
+.message-africastalking-summary .stat-success {
+    border-top: 3px solid var(--bs-success, #357a32);
+}
+.message-africastalking-summary .stat-danger {
+    border-top: 3px solid var(--bs-danger, #ca3120);
+}
+.message-africastalking-summary .progress {
+    height: .375rem;
+}
+.message-africastalking-outbox td {
+    vertical-align: top;
+}
+.message-africastalking-outbox .outbox-body {
+    min-width: 16rem;
+    max-width: 26rem;
+    white-space: normal;
+    word-break: break-word;
+    background: var(--bs-light, #f8f9fa);
+    border-radius: .75rem .75rem .75rem .25rem;
+    padding: .5rem .75rem;
+    font-size: .875rem;
+}
+.message-africastalking-outbox .channel-whatsapp,
+.message-africastalking-form .channel-whatsapp {
+    color: #25d366;
+}
+.message-africastalking-outbox .channel-sms,
+.message-africastalking-form .channel-sms {
+    color: #0f6cbf;
+}
+.message-africastalking-form .form-switch .form-check-label .icon {
+    margin-right: .35rem;
+}
+.message-africastalking-outbox th,
+.message-africastalking-outbox td {
+    font-size: .875rem;
+}
+.message-africastalking-outbox td.cell.c4 {
+    max-width: 8rem;
+}
+.message-africastalking-outbox td.cell.c1 {
+    min-width: 7rem;
+}
