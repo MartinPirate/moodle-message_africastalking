@@ -31,6 +31,9 @@ use message_africastalking\local\provider\send_result;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_africastalking\local\provider\africastalking_sms
+ * @covers \message_africastalking\local\provider\meta_whatsapp
+ * @covers \message_africastalking\local\provider\africastalking_whatsapp
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(africastalking_sms::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(meta_whatsapp::class)]

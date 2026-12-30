@@ -25,6 +25,7 @@ use message_africastalking\local\policy\quiet_hours;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_africastalking\local\policy\quiet_hours
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(quiet_hours::class)]
 final class quiet_hours_test extends \basic_testcase {

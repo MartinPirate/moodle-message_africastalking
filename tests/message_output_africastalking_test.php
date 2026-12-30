@@ -35,6 +35,9 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_output_africastalking
+ * @covers \message_africastalking\local\dispatcher
+ * @covers \message_africastalking\local\delivery
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\message_output_africastalking::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\message_africastalking\local\dispatcher::class)]

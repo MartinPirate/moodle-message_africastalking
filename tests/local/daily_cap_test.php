@@ -32,6 +32,7 @@ require_once($CFG->dirroot . '/message/output/africastalking/tests/fixtures/test
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_africastalking\local\policy\daily_cap
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(daily_cap::class)]
 final class daily_cap_test extends \advanced_testcase {

@@ -26,6 +26,7 @@ use message_africastalking\local\text\truncator;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_africastalking\local\text\truncator
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(truncator::class)]
 final class truncator_test extends \basic_testcase {

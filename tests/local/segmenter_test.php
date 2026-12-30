@@ -25,6 +25,7 @@ use message_africastalking\local\text\segmenter;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_africastalking\local\text\segmenter
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(segmenter::class)]
 final class segmenter_test extends \basic_testcase {
@@ -73,6 +74,7 @@ final class segmenter_test extends \basic_testcase {
      * @param string $encoding
      * @param int $units
      * @param int $segments
+     * @dataProvider boundaries_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('boundaries_provider')]
     public function test_analyse(string $text, string $encoding, int $units, int $segments): void {

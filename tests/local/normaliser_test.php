@@ -25,6 +25,7 @@ use message_africastalking\local\phone\normaliser;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \message_africastalking\local\phone\normaliser
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(normaliser::class)]
 final class normaliser_test extends \basic_testcase {
@@ -77,6 +78,7 @@ final class normaliser_test extends \basic_testcase {
      * @param string|null $input
      * @param string $default
      * @param string|null $expected
+     * @dataProvider numbers_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('numbers_provider')]
     public function test_normalise(?string $input, string $default, ?string $expected): void {
